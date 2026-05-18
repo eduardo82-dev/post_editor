@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Core;
+
+use App\Controllers\ArticleController;
+use App\Controllers\CategoryController;
+use App\Controllers\HomeController;
+use Smarty\Smarty;
+
+final class App
+{
+    private array $config;
+    private Router $router;
+    private Smarty $smarty;
+
+    public function __construct()
+    {
+        $this->config = require __DIR__ . '/../../config.php';
+        $this->smarty = $this->createSmarty();
+        $this->router = new Router();
+        $this->registerRoutes();
+    }
+
+    public function run(): void
+    {
+        $this->router->dispatch(
+            $_SERVER['REQUEST_METHOD'],
+            $_SERVER['REQUEST_URI'],
+        );
+    }
+
+    private function registerRoutes(): void
+    {
+        $home = new HomeController($this->smarty);
+        $category = new CategoryController($this->smarty);
+        $article = new ArticleController($this->smarty);
+
+        $this->router->add('GET', '/', [$home, 'index']);
+        $this->router->add('GET', '/category/{id}', [$category, 'show']);
+        $this->router->add('GET', '/article/{id}', [$article, 'show']);
+    }
+
+    private function createSmarty(): Smarty
+    {
+        $smarty = new Smarty();
+        $smarty->setTemplateDir($this->config['smarty']['template_dir']);
+        $smarty->setCompileDir($this->config['smarty']['compile_dir']);
+        $smarty->setCacheDir($this->config['smarty']['cache_dir']);
+
+        return $smarty;
+    }
+}

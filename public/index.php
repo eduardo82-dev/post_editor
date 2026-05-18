@@ -2,4 +2,8 @@
 
 declare(strict_types=1);
 
-echo 'Work in progress on ' . PHP_VERSION;
+use App\Core\App;
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+new App()->run();
