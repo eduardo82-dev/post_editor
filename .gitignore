@@ -1,0 +1,7 @@
+vendor/
+node_modules/
+var/
+public/css/style.css
+public/css/style.css.map
+.idea/
+.env
