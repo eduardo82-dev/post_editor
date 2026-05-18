@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "devDependencies": {
+    "sass": "^1.77"
+  },
+  "scripts": {
+    "build": "sass assets/scss/main.scss public/css/style.css",
+    "watch": "sass --watch assets/scss/main.scss:public/css/style.css"
+  }
+}
