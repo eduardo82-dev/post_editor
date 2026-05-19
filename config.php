@@ -11,7 +11,7 @@ return [
     ],
     'smarty' => [
         'template_dir' => __DIR__ . '/templates',
-        'compile_dir'  => __DIR__ . '/var/smarty/compile',
-        'cache_dir'    => __DIR__ . '/var/smarty/cache',
+        'compile_dir' => '/var/smarty/compile',
+        'cache_dir' => '/var/smarty/cache',
     ],
 ];

@@ -6,4 +6,7 @@ RUN docker-php-ext-install pdo_mysql
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
+RUN mkdir -p /var/smarty/compile /var/smarty/cache \
+    && chown -R www-data:www-data /var/smarty
+
 WORKDIR /var/www
