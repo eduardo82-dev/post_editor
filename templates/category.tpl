@@ -1,11 +1,27 @@
-<h1>{$category->name}</h1>
-<p>{$category->description}</p>
-<div>Sort: <a href="?sort=date">By date</a> | <a href="?sort=views">By views</a></div>
-<hr>
-{foreach $articles as $article}
-  <div><a href="/article/{$article->articleId}">{$article->title}</a> — {$article->viewCount} views — {$article->createdAt}</div>
-{/foreach}
-<hr>
-<div>Page {$currentPage} of {$totalPages}</div>
-{if $currentPage > 1}<a href="?sort={$sort}&page={$currentPage - 1}">Prev</a>{/if}
-{if $currentPage < $totalPages}<a href="?sort={$sort}&page={$currentPage + 1}">Next</a>{/if}
+{extends file="index.tpl"}
+
+{block name="title"}{$category->name|escape} — PostEditor{/block}
+
+{block name="content"}
+    <div class="category-page">
+        <h1 class="category-page__title">{$category->name|escape}</h1>
+        <p class="category-page__description">{$category->description|escape}</p>
+
+        <div class="sort-bar">
+            <span>Sort by:</span>
+            <a href="?sort=date" class="sort-bar__link{if $sort === 'date'} sort-bar__link--active{/if}">Date</a>
+            <a href="?sort=views" class="sort-bar__link{if $sort === 'views'} sort-bar__link--active{/if}">Views</a>
+        </div>
+
+        <div class="cards-grid">
+            {foreach $articles as $article}
+                {include file="partials/article_card.tpl" article=$article}
+            {/foreach}
+        </div>
+
+        {include file="partials/pagination.tpl"
+            currentPage=$currentPage
+            totalPages=$totalPages
+            sort=$sort}
+    </div>
+{/block}

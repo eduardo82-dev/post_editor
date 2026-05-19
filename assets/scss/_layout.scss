@@ -1,0 +1,112 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $color-text;
+  background: $color-bg;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing;
+}
+
+.header {
+  background: $color-white;
+  border-bottom: 1px solid $color-border;
+  padding: $spacing 0;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $color-primary;
+    text-decoration: none;
+  }
+
+  &__nav a {
+    color: $color-text-light;
+    text-decoration: none;
+    font-size: $font-size-sm;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+main {
+  padding: $spacing * 2 0;
+  min-height: calc(100vh - 160px);
+}
+
+.footer {
+  background: $color-white;
+  border-top: 1px solid $color-border;
+  padding: $spacing * 1.5 0;
+  text-align: center;
+  color: $color-text-light;
+  font-size: $font-size-sm;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing * 1.5;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: $color-primary;
+  color: $color-white;
+  text-decoration: none;
+  border-radius: $radius;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  transition: background 0.2s;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: $color-badge-bg;
+  color: $color-badge-text;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: $font-size-sm;
+  font-weight: 500;
+
+  &:hover {
+    background: color.adjust($color-badge-bg, $lightness: -5%);
+  }
+}
