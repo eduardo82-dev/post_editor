@@ -100,6 +100,14 @@ final readonly class ArticleRepository
         return array_map(fn(array $row) => Article::fromArray($row), $query->fetchAll());
     }
 
+    public function incrementViewCount(int $id): void
+    {
+        $this->createStatementQuery(
+            'UPDATE articles SET view_count = view_count + 1 WHERE article_id = ?',
+            [$id],
+        );
+    }
+
     private function getCategoriesForArticle(int $articleId): array
     {
         $sql = '

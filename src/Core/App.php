@@ -52,8 +52,8 @@ final class App
     private function registerRoutes(): void
     {
         $home = new HomeController($this->smarty, $this->categoryRepository, $this->articleRepository);
-        $category = new CategoryController($this->smarty);
-        $article = new ArticleController($this->smarty);
+        $category = new CategoryController($this->smarty, $this->categoryRepository, $this->articleRepository);
+        $article = new ArticleController($this->smarty, $this->articleRepository);
 
         $this->router->add('GET', '/', [$home, 'index']);
         $this->router->add('GET', '/category/{id}', [$category, 'show']);
