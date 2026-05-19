@@ -25,10 +25,19 @@ final class App
 
     public function run(): void
     {
-        $this->router->dispatch(
-            $_SERVER['REQUEST_METHOD'],
-            $_SERVER['REQUEST_URI'],
-        );
+        try {
+            $this->router->dispatch(
+                $_SERVER['REQUEST_METHOD'],
+                $_SERVER['REQUEST_URI'],
+            );
+        } catch (\Throwable $e) {
+            http_response_code(500);
+            echo '500 Internal Server Error';
+
+            if (getenv('APP_DEBUG')) {
+                echo '<pre>' . htmlspecialchars($e->getMessage() . "\n" . $e->getTraceAsString()) . '</pre>';
+            }
+        }
     }
 
     private function registerRoutes(): void
